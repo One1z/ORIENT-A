@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>ORIENT‑A</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Schermata iniziale -->
+  <div id="home" class="active">
+    <div class="aura" onclick="attivaVoce()">
+      <span>ORIENT‑A</span>
+    </div>
+    <p class="istruzione">Tocca per iniziare</p>
+    <input type="text" id="ricerca" placeholder="Scrivi qui se preferisci" onkeydown="if(event.key==='Enter')elaboraTesto()">
+  </div>
+
+  <!-- Schermata risultato -->
+  <div id="risultato">
+    <button id="back" onclick="tornaHome()">←</button>
+    <div id="logo-risultato">ORIENT‑A</div>
+    <h2 id="destinazione">Assistente</h2>
+    <div id="mappa" class="aura-box">[MAPPA CON PERCORSO]</div>
+    <div id="istruzioni">Risposta testuale</div>
+    <div class="qr-wrapper aura-box">
+      <p class="qr-testo">Scannerizza per avere le indicazioni sul tuo telefono</p>
+      <div id="qr">QR Code (in arrivo)</div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <script>
+    let timer;
+    let sessioneAttiva = false;
+    let timerSessione;
+
+    function attivaVoce() {
+      const riconoscimento = new webkitSpeechRecognition();
+      riconoscimento.lang = "it-IT";
+      riconoscimento.onresult = function(event) {
+        const testo = event.results[0][0].transcript.toLowerCase();
+        risposta(testo);
+      };
+      riconoscimento.start();
+    }
+
+    function elaboraTesto() {
+      const testo = document.getElementById("ricerca").value.toLowerCase();
+      if (testo.trim() !== "") {
+        risposta(testo);
+      }
+    }
+
+    function parla(testo) {
+      const messaggio = new SpeechSynthesisUtterance(testo);
+      const voci = speechSynthesis.getVoices();
+      const voceNaturale = voci.find(v =>
+        v.name.toLowerCase().includes("google italiano femminile")
+      ) || voci.find(v => v.lang === "it-IT");
+
+      if (voceNaturale) {
+        messaggio.voice = voceNaturale;
+        messaggio.pitch = 1.1;
+        messaggio.rate = 0.95;
+      }
+
+      speechSynthesis.speak(messaggio);
+    }
+
+    function risposta(testo) {
+      if (!sessioneAttiva) {
+        sessioneAttiva = true;
+        console.log("Nuova sessione iniziata");
+      }
+
+      let rispostaTesto = "Non ho capito bene, puoi ripetere?";
+      let destinazione = "Assistente";
+
+      if (testo.includes("ciao")) {
+        rispostaTesto = "Ciao! Come posso aiutarti oggi?";
+      } else if (testo.includes("come stai")) {
+        rispostaTesto = "Sto bene, grazie! Pronta ad aiutarti.";
+      } else if (testo.includes("segreteria")) {
+        rispostaTesto = "La segreteria si trova al primo piano, stanza 12.";
+        destinazione = "Segreteria";
+      } else if (testo.includes("aula 3b")) {
+        rispostaTesto = "L'aula 3B è al piano terra, gira a destra.";
+        destinazione = "Aula 3B";
+      } else if (testo.includes("professor de luca") || testo.includes("de luca")) {
+        rispostaTesto = "Il professor De Luca riceve dalle 10:00 alle 12:00 in stanza 8, secondo piano.";
+        destinazione = "Prof. De Luca";
+      } else if (testo.includes("grazie")) {
+        rispostaTesto = "Di nulla! Se hai bisogno, sono qui.";
+      }
+
+      parla(rispostaTesto);
+
+      document.getElementById("home").classList.remove("active");
+      document.getElementById("risultato").classList.add("active");
+      document.getElementById("destinazione").innerText = destinazione;
+      document.getElementById("istruzioni").innerText = rispostaTesto;
+
+      QRCode.toCanvas(document.getElementById("qr"), rispostaTesto, function (error) {
+        if (error) console.error(error);
+      });
+
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        tornaHome();
+      }, 45000);
+
+      clearTimeout(timerSessione);
+      timerSessione = setTimeout(() => {
+        sessioneAttiva = false;
+        console.log("Sessione scaduta, pronto per nuova persona");
+      }, 10000); // 10 secondi per privacy
+
+      // Riattiva ascolto dopo la risposta
+      setTimeout(() => {
+        if (sessioneAttiva) attivaVoce();
+      }, 5000);
+    }
+
+    function tornaHome() {
+      document.getElementById("risultato").classList.remove("active");
+      document.getElementById("home").classList.add("active");
+
+      if (sessioneAttiva) {
+        parla("Puoi chiedermi altro, sono ancora con te.");
+        setTimeout(() => {
+          attivaVoce();
+        }, 3000);
+      } else {
+        parla("Bentornato! Tocca l’aura per iniziare.");
+      }
+
+      document.getElementById("destinazione").innerText = "Assistente";
+      document.getElementById("istruzioni").innerText = "";
+      document.getElementById("qr").innerHTML = "QR Code (in arrivo)";
+    }
+
+    window.speechSynthesis.onvoiceschanged = () => {};
+  </script>
+
+</body>
+</html>

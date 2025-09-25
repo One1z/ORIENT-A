@@ -1,0 +1,159 @@
+/* Impostazioni generali */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #121212;
+  color: white;
+  text-align: center;
+  position: relative;
+}
+
+/* Schermate */
+#home, #risultato {
+  display: none;
+  padding: 40px;
+}
+
+#home.active, #risultato.active {
+  display: block;
+}
+
+/* Aura iniziale */
+.aura {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 4px solid #00aaff;
+  box-shadow: 0 0 30px #00aaff, 0 0 60px #005577;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 60px auto 20px auto;
+  cursor: pointer;
+  animation: pulse 2s infinite;
+  background-color: transparent;
+}
+
+.aura span {
+  font-size: 24px;
+  color: white;
+  font-weight: bold;
+  text-shadow: 0 0 10px #ffffffaa;
+}
+
+.istruzione {
+  font-size: 18px;
+  margin-bottom: 80px;
+}
+
+/* Animazione aura iniziale */
+@keyframes pulse {
+  0% { box-shadow: 0 0 30px #00aaff, 0 0 60px #005577; }
+  50% { box-shadow: 0 0 45px #00ccff, 0 0 80px #0077aa; }
+  100% { box-shadow: 0 0 30px #00aaff, 0 0 60px #005577; }
+}
+
+/* Input testo */
+#ricerca {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 8px;
+  border: none;
+}
+
+/* Logo testuale */
+#logo-risultato {
+  font-size: 32px;
+  font-weight: bold;
+  color: #00aaff;
+  text-shadow: 0 0 10px #00aaffaa;
+  margin-bottom: 10px;
+}
+
+/* Destinazione */
+#destinazione {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Mappa con aura */
+#mappa {
+  margin: 0 auto 20px auto;
+  width: 80%;
+  max-width: 500px;
+  height: 220px;
+  background-color: #121212;
+  border: 2px solid #00aaff;
+  border-radius: 12px;
+  box-shadow: 0 0 12px #00aaff88, 0 0 24px #00557744;
+  animation: auraPulse 3s infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+}
+
+/* Indicazioni testuali */
+#istruzioni {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+/* QR wrapper con scritta sopra */
+.qr-wrapper {
+  margin-top: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qr-testo {
+  font-size: 14px;
+  color: #aaa;
+  margin-bottom: 10px;
+}
+
+/* QR code con aura perfetta */
+#qr {
+  width: 160px;
+  height: 160px;
+  background-color: #121212;
+  border-radius: 12px;
+  box-shadow: 0 0 12px #00aaff88, 0 0 24px #00557744;
+  animation: auraPulse 3s infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+}
+
+/* Freccia indietro */
+#back {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  font-size: 36px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+#back:hover {
+  color: #00aaff;
+}
+
+/* Animazione aura leggera */
+@keyframes auraPulse {
+  0%   { box-shadow: 0 0 12px #00aaff88, 0 0 24px #00557744; }
+  50%  { box-shadow: 0 0 18px #00ccff66, 0 0 30px #0077aa33; }
+  100% { box-shadow: 0 0 12px #00aaff88, 0 0 24px #00557744; }
+}
