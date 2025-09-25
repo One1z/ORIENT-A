@@ -36,6 +36,9 @@
     let sessioneAttiva = false;
     let timerSessione;
 
+    // Assicura che le voci siano caricate
+    window.speechSynthesis.onvoiceschanged = () => {};
+
     function attivaVoce() {
       const riconoscimento = new webkitSpeechRecognition();
       riconoscimento.lang = "it-IT";
@@ -56,12 +59,11 @@
     function parla(testo) {
       const messaggio = new SpeechSynthesisUtterance(testo);
       const voci = speechSynthesis.getVoices();
-      const voceNaturale = voci.find(v =>
-        v.name.toLowerCase().includes("google italiano femminile")
-      ) || voci.find(v => v.lang === "it-IT");
 
-      if (voceNaturale) {
-        messaggio.voice = voceNaturale;
+      const voceElsa = voci.find(v => v.name.includes("Microsoft Elsa"));
+
+      if (voceElsa) {
+        messaggio.voice = voceElsa;
         messaggio.pitch = 1.1;
         messaggio.rate = 0.95;
       }
@@ -140,8 +142,6 @@
       document.getElementById("istruzioni").innerText = "";
       document.getElementById("qr").innerHTML = "QR Code (in arrivo)";
     }
-
-    window.speechSynthesis.onvoiceschanged = () => {};
   </script>
 
 </body>
